@@ -4,6 +4,7 @@ import { ScrollControls, Scroll } from '@react-three/drei';
 import { CameraRig } from './components/CameraRig';
 import { PathHelper } from './components/PathHelper';
 import { HUD } from './components/HUD';
+import { AmbientAudio } from './components/AmbientAudio';
 
 // Import our 5 placeholder scene components
 import { StationExterior } from './scenes/StationExterior';
@@ -15,6 +16,9 @@ import { ObservationDeck } from './scenes/ObservationDeck';
 function App() {
   return (
     <div className="relative w-full h-full bg-space-black">
+      {/* Reusable Audio Synthesizer */}
+      <AmbientAudio />
+      
       {/* 2D CRT HUD Overlay */}
       <HUD />
 
@@ -28,11 +32,11 @@ function App() {
         }}
         gl={{ antialias: true }}
       >
-        {/* Deep dark background color for space (temporarily slate-gray for debugging) */}
-        <color attach="background" args={['#1e293b']} />
+        {/* Deep dark background color for space */}
+        <color attach="background" args={['#08080c']} />
 
-        {/* Ambient light for basic fallback visibility (temporarily bright for debugging) */}
-        <ambientLight intensity={0.8} />
+        {/* Ambient light for basic fallback visibility */}
+        <ambientLight intensity={0.15} />
 
         {/* Scroll controls: 8 pages long with damping of 0.3 */}
         <ScrollControls pages={8} damping={0.3} infinite={false}>

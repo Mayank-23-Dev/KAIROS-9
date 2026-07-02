@@ -7,12 +7,23 @@ export const useStation = create((set) => ({
   cameraPosition: [0, 0, 0],
   lookAtPoint: [0, 0, 0],
   
+  // Debug Telemetry
+  audioState: 'suspended',
+  audioGains: { hum: 0, groan: 0, pad: 0 },
+  flickerIntensity: 0,
+  interactionFired: false,
+  
   setScrollProgress: (progress) => set({ scrollProgress: progress }),
   
   setCameraTelemetry: (pos, target) => set({
     cameraPosition: [pos.x, pos.y, pos.z],
     lookAtPoint: [target.x, target.y, target.z]
   }),
+  
+  setAudioState: (state) => set({ audioState: state }),
+  setAudioGains: (gains) => set((state) => ({ audioGains: { ...state.audioGains, ...gains } })),
+  setFlickerIntensity: (intensity) => set({ flickerIntensity: intensity }),
+  setInteractionFired: (fired) => set({ interactionFired: fired }),
   
   activateTerminal: (id) => 
     set((state) => {
@@ -27,6 +38,10 @@ export const useStation = create((set) => ({
     activatedTerminals: [],
     currentSceneLabel: 'Station Exterior',
     cameraPosition: [0, 0, 0],
-    lookAtPoint: [0, 0, 0]
+    lookAtPoint: [0, 0, 0],
+    audioState: 'suspended',
+    audioGains: { hum: 0, groan: 0, pad: 0 },
+    flickerIntensity: 0,
+    interactionFired: false
   })
 }));
