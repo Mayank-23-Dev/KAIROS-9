@@ -1,0 +1,57 @@
+import React from 'react';
+import { Canvas } from '@react-three/fiber';
+import { ScrollControls, Scroll } from '@react-three/drei';
+import { CameraRig } from './components/CameraRig';
+import { PathHelper } from './components/PathHelper';
+import { HUD } from './components/HUD';
+
+// Import our 5 placeholder scene components
+import { StationExterior } from './scenes/StationExterior';
+import { DockingBay } from './scenes/DockingBay';
+import { Corridor } from './scenes/Corridor';
+import { SystemsBay } from './scenes/SystemsBay';
+import { ObservationDeck } from './scenes/ObservationDeck';
+
+function App() {
+  return (
+    <div className="relative w-full h-full bg-space-black">
+      {/* 2D CRT HUD Overlay */}
+      <HUD />
+
+      {/* WebGL Canvas */}
+      <Canvas
+        camera={{
+          position: [0, 15, 60],
+          fov: 60,
+          near: 0.1,
+          far: 1000
+        }}
+        gl={{ antialias: true }}
+      >
+        {/* Deep dark background color for space (temporarily slate-gray for debugging) */}
+        <color attach="background" args={['#1e293b']} />
+
+        {/* Ambient light for basic fallback visibility (temporarily bright for debugging) */}
+        <ambientLight intensity={0.8} />
+
+        {/* Scroll controls: 8 pages long with damping of 0.3 */}
+        <ScrollControls pages={8} damping={0.3} infinite={false}>
+          {/* The active camera rig control script */}
+          <CameraRig />
+          
+          {/* Camera path line helper for visual feedback */}
+          <PathHelper />
+
+          {/* Scenes placed at their respective world coordinates */}
+          <StationExterior />
+          <DockingBay />
+          <Corridor />
+          <SystemsBay />
+          <ObservationDeck />
+        </ScrollControls>
+      </Canvas>
+    </div>
+  );
+}
+
+export default App;
