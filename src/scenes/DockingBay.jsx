@@ -9,6 +9,8 @@ export function DockingBay() {
   // Overhead light snaps to steady at t >= 0.18
   const isSteady = scrollProgress >= 0.18;
 
+  if (scrollProgress < 0.05) return null;
+
   return (
     <group position={[0, 2, 35]}>
       {/* Docking Bay Chamber - reacts to lighting now */}

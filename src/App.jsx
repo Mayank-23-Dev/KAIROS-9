@@ -1,6 +1,6 @@
 import React from 'react';
 import { Canvas } from '@react-three/fiber';
-import { ScrollControls, Scroll } from '@react-three/drei';
+import { ScrollControls, Scroll, Stars } from '@react-three/drei';
 import { CameraRig } from './components/CameraRig';
 import { PathHelper } from './components/PathHelper';
 import { HUD } from './components/HUD';
@@ -12,6 +12,9 @@ import { DockingBay } from './scenes/DockingBay';
 import { Corridor } from './scenes/Corridor';
 import { SystemsBay } from './scenes/SystemsBay';
 import { ObservationDeck } from './scenes/ObservationDeck';
+
+// Global debug toggle for spline visualization and helper lines
+const DEBUG = false;
 
 function App() {
   return (
@@ -38,13 +41,16 @@ function App() {
         {/* Ambient light for basic fallback visibility */}
         <ambientLight intensity={0.15} />
 
+        {/* Vast, clean, spaced-out starfield point cloud */}
+        <Stars radius={250} depth={80} count={1800} factor={3.5} saturation={0} fade speed={0.5} />
+
         {/* Scroll controls: 8 pages long with damping of 0.3 */}
         <ScrollControls pages={8} damping={0.3} infinite={false}>
           {/* The active camera rig control script */}
           <CameraRig />
           
-          {/* Camera path line helper for visual feedback */}
-          <PathHelper />
+          {/* Camera path line helper for visual feedback (gated behind debug flag) */}
+          {DEBUG && <PathHelper />}
 
           {/* Scenes placed at their respective world coordinates */}
           <StationExterior />

@@ -1,7 +1,12 @@
 import React from 'react';
 import { Text } from '@react-three/drei';
+import { useStation } from '../store/useStation';
 
 export function SystemsBay() {
+  const scrollProgress = useStation((state) => state.scrollProgress);
+
+  if (scrollProgress < 0.30) return null;
+
   return (
     <group position={[2.5, -0.5, -22]}>
       {/* Systems Bay Chamber Placeholder */}

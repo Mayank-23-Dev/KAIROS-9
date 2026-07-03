@@ -21,6 +21,7 @@ export function CameraRig() {
   const setScrollProgress = useStation((state) => state.setScrollProgress);
   const setCurrentSceneLabel = useStation((state) => state.setCurrentSceneLabel);
   const setCameraTelemetry = useStation((state) => state.setCameraTelemetry);
+  const introCompleted = useStation((state) => state.introCompleted);
 
   // Create the smooth CatmullRomCurve3 path
   const curve = useMemo(() => {
@@ -28,9 +29,19 @@ export function CameraRig() {
   }, []);
 
   useFrame((state) => {
-    // scroll.offset can go outside [0, 1] during elastic scroll bounce.
-    // We clamp it to prevent negative values in HUD and out-of-bounds index crashes in Three.js.
-    const scrollProgress = Math.max(0, Math.min(1, scroll.offset));
+    let scrollProgress = 0;
+    
+    if (introCompleted) {
+      // scroll.offset can go outside [0, 1] during elastic scroll bounce.
+      // We clamp it to prevent negative values in HUD and out-of-bounds index crashes in Three.js.
+      scrollProgress = Math.max(0, Math.min(1, scroll.offset));
+    } else {
+      // Gate scrolling: force container scroll height and offset to 0
+      if (scroll.el) {
+        scroll.el.scrollTop = 0;
+      }
+      scroll.offset = 0;
+    }
     
     // Update store state
     setScrollProgress(scrollProgress);

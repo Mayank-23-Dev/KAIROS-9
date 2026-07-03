@@ -12,8 +12,10 @@ export const useStation = create((set) => ({
   audioGains: { hum: 0, groan: 0, pad: 0 },
   flickerIntensity: 0,
   interactionFired: false,
+  introCompleted: false,
   
   setScrollProgress: (progress) => set({ scrollProgress: progress }),
+  setIntroCompleted: (completed) => set({ introCompleted: completed }),
   
   setCameraTelemetry: (pos, target) => set({
     cameraPosition: [pos.x, pos.y, pos.z],
@@ -42,6 +44,7 @@ export const useStation = create((set) => ({
     audioState: 'suspended',
     audioGains: { hum: 0, groan: 0, pad: 0 },
     flickerIntensity: 0,
-    interactionFired: false
+    interactionFired: false,
+    introCompleted: false
   })
 }));

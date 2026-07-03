@@ -1,7 +1,12 @@
 import React from 'react';
 import { Text } from '@react-three/drei';
+import { useStation } from '../store/useStation';
 
 export function ObservationDeck() {
+  const scrollProgress = useStation((state) => state.scrollProgress);
+
+  if (scrollProgress < 0.60) return null;
+
   return (
     <group position={[50, 3, -35]}>
       {/* Observation Deck Chamber Placeholder */}

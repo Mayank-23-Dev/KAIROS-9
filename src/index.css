@@ -12,6 +12,11 @@
   --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(52, 211, 153, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
 @layer base {
   html, body, #root {
     margin: 0;
@@ -28,12 +33,55 @@
 /* Custom styles for terminal and CRT effects if needed later */
 .crt-overlay {
   pointer-events: none;
-  background: radial-gradient(circle, transparent 60%, rgba(0, 0, 0, 0.4) 100%),
-              linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
-              linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-  background-size: 100% 100%, 100% 4px, 6px 100%;
+  background: radial-gradient(circle, transparent 75%, rgba(0, 0, 0, 0.65) 100%),
+              linear-gradient(rgba(255, 255, 255, 0.015) 50%, rgba(0, 0, 0, 0.08) 50%);
+  background-size: 100% 100%, 100% 3px;
 }
 
 .text-shadow-green {
   text-shadow: 0 0 4px rgba(52, 211, 153, 0.6);
+}
+
+.text-shadow-pink {
+  text-shadow: 0 0 8px rgba(236, 72, 153, 0.7), 0 0 20px rgba(236, 72, 153, 0.3);
+}
+
+.text-shadow-amber {
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.7), 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+.text-shadow-white {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.text-shadow-minimal-white {
+  text-shadow: 0 0 3px rgba(226, 232, 240, 0.35);
+}
+
+.text-shadow-minimal-amber {
+  text-shadow: 0 0 3px rgba(217, 119, 6, 0.35);
+}
+
+.text-shadow-glitch {
+  text-shadow: -1.8px 0 0 rgba(239, 68, 68, 0.5), 
+               1.8px 0 0 rgba(56, 189, 248, 0.5), 
+               0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+.animate-blink {
+  animation: blink-anim 0.8s infinite steps(2);
+}
+
+.animate-flicker {
+  animation: flicker-anim 5s infinite;
+}
+
+@keyframes blink-anim {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes flicker-anim {
+  0%, 19.99%, 22%, 62.99%, 64%, 64.99%, 70%, 100% { opacity: 0.99; filter: contrast(1); }
+  20%, 21.99%, 63%, 63.99%, 65%, 69.99% { opacity: 0.35; filter: contrast(1.4) hue-rotate(5deg); }
 }
